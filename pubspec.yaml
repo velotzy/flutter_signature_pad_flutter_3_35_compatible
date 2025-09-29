@@ -1,0 +1,17 @@
+name: flutter_signature_pad
+description: Flutter widget to allow users to sign with finger and export the result as image. Flutter 3.35 compatible version.
+version: 3.0.1
+homepage: https://github.com/velotzy/flutter_signature_pad_flutter_3_35_compatible.git
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+  flutter: ">=3.0.0"
+
