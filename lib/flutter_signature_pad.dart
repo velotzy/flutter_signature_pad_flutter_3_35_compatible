@@ -57,7 +57,7 @@ class SignatureState extends State<Signature> {
 
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => afterFirstLayout(context));
+    WidgetsBinding.instance.addPostFrameCallback((_) => afterFirstLayout());
     _painter = _SignaturePainter(points: _points, strokeColor: widget.color, strokeWidth: widget.strokeWidth);
     return ClipRect(
       child: CustomPaint(
@@ -142,7 +142,10 @@ class SignatureState extends State<Signature> {
 
   List<Offset?> get points => _points;
 
-  afterFirstLayout(BuildContext context) {
-    _lastSize = context.size ?? Size.zero;
+  void afterFirstLayout() {
+    if (!mounted) return;
+    final renderObject = context.findRenderObject();
+    if (renderObject is! RenderBox || !renderObject.hasSize) return;
+    _lastSize = renderObject.size;
   }
 }
